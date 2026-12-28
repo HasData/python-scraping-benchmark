@@ -1,5 +1,9 @@
 # Python Scraping Stacks Benchmark
 
+Published by HasData, the company behind the [Web Scraping API](https://hasdata.com/apis/web-scraping-api?utm_source=github&utm_medium=syndication&utm_campaign=python-scraping-benchmark).
+
+[Get an API key](https://app.hasdata.com/sign-up?utm_source=github&utm_medium=syndication&utm_campaign=python-scraping-benchmark) | [API documentation](https://docs.hasdata.com/apis/web-scraping-api/quickstart?utm_source=github&utm_medium=syndication&utm_campaign=python-scraping-benchmark)
+
 ![HasData, the company that ran the benchmark](banner.png)
 
 One task, ten Python scraping stacks, measured. Every stack collects the same 200 rows from an eight-page catalogue, runs in its own fresh venv so imports and cold start stay honest, and reports wall-clock time, peak RSS, lines of code, and what a plain fetch of a protected page returns through it. The numbers back [our Python scraping libraries comparison](https://hasdata.com/blog/best-python-libraries-for-web-scraping?utm_source=github&utm_medium=syndication&utm_campaign=best-python-libraries-for-web-scraping&utm_content=python-scraping-benchmark-readme).
