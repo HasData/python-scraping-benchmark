@@ -4,12 +4,13 @@ One venv per stack, pip install the stack, count everything beyond pip itself.
 Also records the resolved version of each headline package. Writes results/deps.json.
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-S = pathlib.Path(__file__).resolve().parent.parent / "study"
+S = pathlib.Path(__file__).resolve().parent / "results"
 S.mkdir(parents=True, exist_ok=True)
 VROOT = pathlib.Path(__file__).resolve().parent / ".dep-venvs"
 VROOT.mkdir(exist_ok=True)
@@ -22,12 +23,20 @@ STACKS = {
     "scrapy": ["scrapy"],
     "selenium": ["selenium"],
     "playwright": ["playwright"],
+    "scrapy-playwright": ["scrapy", "scrapy-playwright", "playwright"],
+    "seleniumbase": ["seleniumbase", "selenium"],
+    "playwright-stealth": ["playwright", "playwright-stealth"],
 }
+
+
+def venv_python(venv):
+    return venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
 
 out = {}
 for name, pkgs in STACKS.items():
     venv = VROOT / name
-    py = venv / "Scripts" / "python.exe"
+    py = venv_python(venv)
     if not py.exists():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
     ins = subprocess.run([str(py), "-m", "pip", "install", "-q", *pkgs],

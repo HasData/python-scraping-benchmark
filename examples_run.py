@@ -4,6 +4,7 @@ The article's code blocks are these files verbatim, so a pass here means the pri
 snippets run as published. Writes results/examples_run.json.
 """
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -28,9 +29,18 @@ RUNS = {
     "ex_scrapy_playwright.py": "scrapy-playwright",
 }
 
+
+def venv_python(venv):
+    return venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
 out = {}
 for script, venv in RUNS.items():
-    py = VROOT / venv / "Scripts" / "python.exe"
+    py = venv_python(VROOT / venv)
+    if not py.exists():
+        print(f"{script}: no venv at {VROOT / venv}, run deps_venvs.py first")
+        out[script] = dict(rc=None, stdout="", stderr="no venv, run deps_venvs.py first")
+        continue
     r = subprocess.run([str(py), str(HERE / "examples" / script)],
                        capture_output=True, text=True, encoding="utf-8",
                        errors="replace", timeout=240)

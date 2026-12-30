@@ -12,6 +12,7 @@ stackoverflow.com/questions returns through that stack). Playwright's Chromium i
 installed into its venv on first use. Writes results/bench.json incrementally.
 """
 import json
+import os
 import pathlib
 import statistics
 import subprocess
@@ -41,6 +42,10 @@ STACKS = {
     "seleniumbase": "task_seleniumbase.py",
     "playwright-stealth": "task_playwright_stealth.py",
 }
+
+
+def venv_python(venv):
+    return venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
 def loc(path):
@@ -101,7 +106,7 @@ def run_once(py, script, arg=None):
 def main():
     state = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
 
-    pw_py = VROOT / "playwright" / "Scripts" / "python.exe"
+    pw_py = venv_python(VROOT / "playwright")
     if pw_py.exists() and not state.get("_pw_browser"):
         print("installing chromium into the playwright venv...")
         subprocess.run([str(pw_py), "-m", "playwright", "install", "chromium"],
@@ -113,7 +118,10 @@ def main():
         done = state.get(name, {})
         if done.get("runs_n", 0) + done.get("failures", 0) >= RUNS:
             continue
-        py = VROOT / name / "Scripts" / "python.exe"
+        py = venv_python(VROOT / name)
+        if not py.exists():
+            print(f"{name}: no venv at {VROOT / name}, run deps_venvs.py first")
+            continue
         script = HERE / "impl" / script_name
         runs, fails, last_err = [], 0, ""
         for i in range(RUNS):

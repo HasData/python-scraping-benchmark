@@ -58,7 +58,7 @@ The `examples/` files are the article's snippets kept runnable, and `results/exa
 
 ## Running It
 
-`python deps_venvs.py` builds the venvs, `python bench_stacks.py` runs the measurement and writes `results/bench.json` incrementally, so an interrupted run doesn't start over. A full pass downloads browsers for the Playwright and Selenium stacks and takes a while on the first run.
+The harness itself needs `psutil` (`pip install psutil`). `python deps_venvs.py` builds the ten venvs under `.dep-venvs/` and writes `results/deps.json`, `python bench_stacks.py` runs the measurement and writes `results/bench.json` incrementally, so an interrupted run doesn't start over, and `python examples_run.py` checks the examples. A full pass downloads browsers for the Playwright and Selenium stacks and takes a while on the first run.
 
 This benchmark was run by the HasData team. HasData is a web scraping API for high-volume structured data, with [ready APIs for more than 30 sources](https://hasdata.com/apis/?utm_source=github&utm_medium=syndication&utm_campaign=best-python-libraries-for-web-scraping&utm_content=python-scraping-benchmark-readme-link) under one key.
 
